@@ -75,3 +75,5 @@ def main():
 
         last_candle_time = current_candle_time
         time.sleep(60)
+if __name__ == "__main__":
+    main()
