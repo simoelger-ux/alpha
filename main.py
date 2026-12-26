@@ -64,4 +64,14 @@ def main():
         df["ema"] = df["close"].ewm(span=EMA_PERIOD).mean()
         current_candle_time = int(df.iloc[-1]["time"])
         current_price = df.iloc[-1]["close"]
-        current_ema =
+        current_ema = df.iloc[-1]["ema"]
+
+        if current_price > current_ema:
+            print("BUY signal")
+            open_trade("buy")
+        elif current_price < current_ema:
+            print("SELL signal")
+            open_trade("sell")
+
+        last_candle_time = current_candle_time
+        time.sleep(60)
